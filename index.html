@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Esfera Cromática</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #1a1a1a;
+        }
+
+        /* A "mágica" da esfera está no border-radius e no radial-gradient */
+        .esfera {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #3498db;
+            /* O gradiente simula a iluminação 3D */
+            background: radial-gradient(circle at 65% 15%, #ffffff33, #00000066), #3498db;
+            box-shadow: inset -10px -10px 50px rgba(0,0,0,0.5), 
+                        10px 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: background-color 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="esfera" id="minhaEsfera"></div>
+
+    <script>
+        const esfera = document.getElementById('minhaEsfera');
+
+        // Função para gerar uma cor hexadecimal aleatória
+        function gerarCorAleatoria() {
+            const letras = '0123456789ABCDEF';
+            let cor = '#';
+            for (let i = 0; i < 6; i++) {
+                cor += letras[Math.floor(Math.random() * 16)];
+            }
+            return cor;
+        }
+
+        // Evento que dispara ao passar o mouse
+        esfera.addEventListener('mouseenter', () => {
+            esfera.style.backgroundColor = gerarCorAleatoria();
+        });
+    </script>
+</body>
+</html>
